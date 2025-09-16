@@ -1,0 +1,14 @@
+{
+    "Product": {
+        "ProductNameIsRequired": "Ürün Adı boş geçilemez",
+        "ProductPriceGreaterThanZero": "Ürün fiyatı boş geçilemez",
+        "ProductStockGreaterThanZero": "Ürün stoğu boş geçilemez"
+    },
+    "User": {
+        "EmailIsRequired": "E-mail adresi gereklidir",
+        "InvalidEmailAddress": "Lütfen geçerli bir e-mail adresi girin",
+        "PasswordIsRequired": "Şifre gereklidir",
+        "InvalidPassword": "Lütfen geçerli bir şifre giriniz",
+        "RoleIsRequired": "Rol gereklidir"
+    }
+}

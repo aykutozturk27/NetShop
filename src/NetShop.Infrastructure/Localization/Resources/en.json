@@ -1,0 +1,14 @@
+{
+    "Product": {
+        "NameIsRequired": "Product name is required",
+        "PriceGreaterThanZero": "Product price greater than zero",
+        "StockGreaterThanZero": "Product stock greater than zero"
+    },
+    "User": {
+        "EmailIsRequired": "E-mail is required",
+        "InvalidEmailAddress": "Invalid email address",
+        "PasswordIsRequired": "Password is required",
+        "InvalidPassword": "Invalid password",
+        "RoleIsRequired": "Role is required"
+    }
+}

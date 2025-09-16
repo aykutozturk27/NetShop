@@ -1,0 +1,28 @@
+# docker/docker-compose.yml
+version: "3.9"
+services:
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      SA_PASSWORD: "123456aA*"
+      ACCEPT_EULA: "Y"
+    ports: ["1443:1433"]
+    volumes: [ "sqldata:/var/opt/mssql" ]
+  redis:
+    image: redis:7
+    ports: ["6379:6379"]
+  api:
+    build:
+      context: ..
+      dockerfile: docker/NetShop.WebApi.Dockerfile
+    environment:
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__SqlServer: Server=db,1443;Database=NetShop;User Id=sa;Password=123456aA*;TrustServerCertificate=True
+      ConnectionStrings__Redis: redis:6379
+      Jwt__Issuer: NetShop
+      Jwt__Audience: NetShop.Client
+      Jwt__SigningKey: c29tZS1yYW5kb20tYmFzZTY0LWVuY29kZWQtand0LXNlY3JldC1rZXktc3RyaW5n
+      Jwt__ExpireMinutes: 120
+    ports: ["8080:8080"]
+    depends_on: [ db, redis ]
+volumes: { sqldata: {} }
